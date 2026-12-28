@@ -4,113 +4,1108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chess With Matias - Belajar catur untuk anak-anak dan pemula.">
+  <meta name="description" content="Chess With Matias - Akademi belajar catur untuk anak-anak, pemula, dan pecinta catur.">
+  <meta name="theme-color" content="#101010">
   <title>Chess With Matias | Chess Academy</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    :root {
+      --dark: #101010;
+      --dark2: #191919;
+      --gold: #d6ad55;
+      --gold-light: #f0d38b;
+      --cream: #f7f4ed;
+      --white: #ffffff;
+      --muted: #b9b9b9;
+      --green: #168b58;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: #222;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 7%;
+      background: rgba(16,16,16,.97);
+      border-bottom: 1px solid rgba(214,173,85,.3);
+    }
+
+    .brand {
+      color: var(--white);
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: #eee;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .language {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid #555;
+      color: white;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .hero {
+      min-height: 560px;
+      padding: 90px 9%;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 35px;
+      color: white;
+      background:
+        radial-gradient(circle at 80% 40%, #493719 0, transparent 35%),
+        linear-gradient(120deg, #101010, #24201a);
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+      max-width: 700px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-content > p:not(.eyebrow) {
+      max-width: 570px;
+      color: #d4d4d4;
+      margin-bottom: 30px;
+    }
+
+    .hero-symbol {
+      text-align: center;
+      color: var(--gold);
+      font-size: clamp(150px, 24vw, 280px);
+      line-height: 1;
+      text-shadow: 0 15px 45px rgba(214,173,85,.2);
+    }
+
+    .button-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: #17130b;
+      border: 0;
+      border-radius: 7px;
+      padding: 13px 24px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .button-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 7px;
+      padding: 11px 20px;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 80px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(29px, 4vw, 42px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #666;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 13px;
+      border: 1px solid #e9e2d3;
+      box-shadow: 0 8px 25px rgba(0,0,0,.04);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .card-icon {
+      font-size: 42px;
+      color: #b78b36;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 17px;
+    }
+
+    .text-link {
+      color: #9a7128;
+      font-weight: 800;
+    }
+
+    .about-section {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-emblem {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #171717, #342817);
+      color: var(--gold);
+      font-size: 150px;
+    }
+
+    .about-copy h2 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .about-copy p {
+      color: #626262;
+      margin-bottom: 15px;
+    }
+
+    .achievement {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .achievement-item {
+      padding: 18px;
+      border-left: 3px solid var(--gold);
+      background: #f8f5ed;
+    }
+
+    .achievement-item strong {
+      display: block;
+      font-size: 24px;
+      color: #9b742e;
+    }
+
+    .dark-section {
+      color: white;
+      background: var(--dark);
+    }
+
+    .dark-section .section-heading p {
+      color: #c5c5c5;
+    }
+
+    .dark-section .card {
+      background: #1d1d1d;
+      color: white;
+      border-color: #38332a;
+    }
+
+    .dark-section .card p {
+      color: #c5c5c5;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 25px 15px;
+      border: 1px solid #39342b;
+      border-radius: 12px;
+    }
+
+    .feature-icon {
+      color: var(--gold);
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      font-size: 16px;
+      margin-bottom: 7px;
+    }
+
+    .feature p {
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    .practice-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      background: #211e18;
+      border: 1px solid #4b402b;
+      padding: 35px;
+      border-radius: 16px;
+    }
+
+    .practice-box h3 {
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .practice-box p {
+      color: #ccc;
+      margin-bottom: 18px;
+    }
+
+    .puzzle-board {
+      width: min(100%, 300px);
+      aspect-ratio: 1;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 5px solid #b78b36;
+    }
+
+    .puzzle-square {
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      color: #171717;
+    }
+
+    .puzzle-square:nth-child(8n+1),
+    .puzzle-square:nth-child(8n+3),
+    .puzzle-square:nth-child(8n+6),
+    .puzzle-square:nth-child(8n+8) {
+      background: #e7d8b7;
+    }
+
+    .puzzle-square:nth-child(8n+2),
+    .puzzle-square:nth-child(8n+4),
+    .puzzle-square:nth-child(8n+5),
+    .puzzle-square:nth-child(8n+7) {
+      background: #94784b;
+    }
+
+    .answer {
+      display: none;
+      color: var(--gold-light);
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #65512d;
+      border-radius: 8px;
+    }
+
+    .store-card {
+      text-align: center;
+    }
+
+    .book-cover {
+      width: 130px;
+      height: 170px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      color: var(--gold-light);
+      background: linear-gradient(145deg, #171717, #514024);
+      border: 2px solid var(--gold);
+      box-shadow: 8px 8px 0 #d8c9a6;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      color: #8b6727;
+      background: #f4e9cc;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .blog-card {
+      overflow: hidden;
+    }
+
+    .blog-visual {
+      min-height: 140px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #211e18, #6a5127);
+      color: var(--gold-light);
+      font-size: 65px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+    }
+
+    .blog-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .contact-section {
+      color: white;
+      background: linear-gradient(120deg, #171717, #302719);
+      text-align: center;
+    }
+
+    .contact-section p {
+      color: #ccc;
+      max-width: 650px;
+      margin: 0 auto 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .registration {
+      background: #eee9df;
+    }
+
+    .registration-form {
+      max-width: 800px;
+      margin: 30px auto 0;
+      padding: 35px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .registration-form label {
+      display: block;
+      margin-bottom: 17px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .registration-form label span {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .registration-form input,
+    .registration-form select,
+    .registration-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5d0c7;
+      border-radius: 7px;
+      background: #fff;
+      color: #222;
+    }
+
+    .registration-form textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .guardian-fields {
+      padding: 20px;
+      background: #f8f5ed;
+      border-radius: 9px;
+      margin: 10px 0 20px;
+    }
+
+    .guardian-fields h3 {
+      margin-bottom: 15px;
+    }
+
+    .consent {
+      display: flex !important;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: normal !important;
+      margin: 20px 0 !important;
+    }
+
+    .consent input {
+      width: auto !important;
+      margin-top: 6px;
+    }
+
+    .registration-note {
+      font-size: 13px;
+      color: #777;
+      margin-top: 15px;
+    }
+
+    .hidden-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    footer {
+      padding: 38px 8%;
+      text-align: center;
+      background: #101010;
+      color: #ddd;
+    }
+
+    footer h3 {
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 14px 5%;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 15px 0 5px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 8px 0;
+        font-size: 14px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 65px 7%;
+      }
+
+      .hero-content > p:not(.eyebrow) {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-symbol {
+        font-size: 150px;
+      }
+
+      .section {
+        padding: 60px 6%;
+      }
+
+      .cards,
+      .about-grid,
+      .practice-box {
+        grid-template-columns: 1fr;
+      }
+
+      .about-emblem {
+        min-height: 220px;
+        font-size: 110px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .registration-form {
+        padding: 22px;
+      }
+
+      .achievement {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header class="navbar">
-  <a class="brand" href="index.html">CHESS <span>WITH MATIAS</span></a>
+  <a class="brand" href="#home">CHESS <span>WITH MATIAS</span></a>
 
-  <nav>
+  <nav class="nav-links" id="navLinks">
     <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
-    <a href="about.html" data-id="Tentang" data-en="About">Tentang</a>
-    <a href="courses.html" data-id="Kelas" data-en="Courses">Kelas</a>
+    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#courses" data-id="Kelas" data-en="Courses">Kelas</a>
+    <a href="#academy" data-id="Akademi" data-en="Academy">Akademi</a>
+    <a href="#practice" data-id="Latihan" data-en="Practice">Latihan</a>
+    <a href="#store" data-id="Toko" data-en="Store">Toko</a>
+    <a href="#blog" data-id="Blog" data-en="Blog">Blog</a>
+    <a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a>
     <a href="#register" data-id="Daftar" data-en="Register">Daftar</a>
   </nav>
 
-  <button class="language" onclick="toggleLanguage()">ID | EN</button>
+  <div class="nav-actions">
+    <button class="language" id="languageButton" type="button"
+      onclick="toggleLanguage()">ID | EN</button>
+    <button class="menu-toggle" type="button"
+      onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
 </header>
 
 <main>
+
+  <!-- HOME -->
   <section class="hero" id="home">
     <div class="hero-content">
       <p class="eyebrow">CHESS ACADEMY</p>
 
-      <h1 data-id="Belajar Catur. Berpikir Lebih Baik."
-          data-en="Learn Chess. Think Better.">
-        Belajar Catur. Berpikir Lebih Baik.
+      <h1>
+        <span data-id="Belajar Catur." data-en="Learn Chess.">Belajar Catur.</span>
+        <span data-id="Berpikir Lebih Baik." data-en="Think Better.">Berpikir Lebih Baik.</span>
       </h1>
 
-      <p data-id="Temukan keseruan belajar catur dari dasar, tingkatkan strategi, dan bangun kepercayaan diri."
-         data-en="Discover the joy of learning chess, improving your strategy, and building confidence.">
+      <p data-id="Temukan keseruan belajar catur dari dasar, tingkatkan strategi, dan bangun kepercayaan diri bersama Chess With Matias."
+         data-en="Discover the joy of learning chess, improving your strategy, and building confidence with Chess With Matias.">
         Temukan keseruan belajar catur dari dasar, tingkatkan strategi,
-        dan bangun kepercayaan diri.
+        dan bangun kepercayaan diri bersama Chess With Matias.
       </p>
 
-      <a href="#register" class="button-gold"
-         data-id="MULAI BELAJAR"
-         data-en="START LEARNING">MULAI BELAJAR</a>
+      <a href="#courses" class="button-gold"
+         data-id="JELAJAHI KELAS"
+         data-en="EXPLORE COURSES">JELAJAHI KELAS</a>
     </div>
 
-    <div class="chess-symbol">♞</div>
+    <div class="hero-symbol" aria-hidden="true">♞</div>
   </section>
 
-  <section class="section">
-    <p class="eyebrow">OUR PROGRAMS</p>
-    <h2 data-id="Program Belajar Catur"
-        data-en="Chess Learning Programs">Program Belajar Catur</h2>
+  <!-- ABOUT -->
+  <section class="section about-section" id="about">
+    <div class="about-grid">
+      <div class="about-emblem" aria-hidden="true">♔</div>
+
+      <div class="about-copy">
+        <p class="eyebrow">ABOUT THE FOUNDER</p>
+
+        <h2 data-id="Kenali Matias Labibae"
+            data-en="Meet Matias Labibae">Kenali Matias Labibae</h2>
+
+        <p data-id="Saya adalah Matias Labibae, seorang atlet catur yang memiliki semangat untuk terus belajar dan berbagi ilmu catur kepada orang lain."
+           data-en="I am Matias Labibae, a chess athlete who is passionate about learning and sharing chess knowledge with others.">
+          Saya adalah Matias Labibae, seorang atlet catur yang memiliki
+          semangat untuk terus belajar dan berbagi ilmu catur kepada orang lain.
+        </p>
+
+        <p data-id="Melalui Chess With Matias, saya ingin membantu anak-anak, pemula, dan siapa pun yang tertarik belajar catur agar dapat berkembang dengan percaya diri."
+           data-en="Through Chess With Matias, I want to help children, beginners, and anyone interested in chess to grow with confidence.">
+          Melalui Chess With Matias, saya ingin membantu anak-anak,
+          pemula, dan siapa pun yang tertarik belajar catur agar dapat
+          berkembang dengan percaya diri.
+        </p>
+
+        <div class="achievement">
+          <div class="achievement-item">
+            <strong>Juara 2</strong>
+            <span data-id="Perorangan – Peparprov Banten 2022"
+                  data-en="Individual – Banten Provincial Paralympic Games 2022">
+              Perorangan – Peparprov Banten 2022
+            </span>
+          </div>
+
+          <div class="achievement-item">
+            <strong>Juara 1</strong>
+            <span data-id="Beregu – Peparprov Banten 2022"
+                  data-en="Team – Banten Provincial Paralympic Games 2022">
+              Beregu – Peparprov Banten 2022
+            </span>
+          </div>
+        </div>
+
+        <a href="#contact" class="button-gold"
+           data-id="Hubungi Matias"
+           data-en="Contact Matias">Hubungi Matias</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="section" id="courses">
+    <div class="section-heading">
+      <p class="eyebrow">OUR PROGRAMS</p>
+      <h2 data-id="Program Belajar Catur"
+          data-en="Chess Learning Programs">Program Belajar Catur</h2>
+      <p data-id="Pilih program belajar sesuai kebutuhan dan kemampuanmu."
+         data-en="Choose a learning program that suits your needs and skill level.">
+        Pilih program belajar sesuai kebutuhan dan kemampuanmu.
+      </p>
+    </div>
 
     <div class="cards">
       <article class="card">
         <div class="card-icon">♟</div>
-        <h3 data-id="Catur Dasar" data-en="Chess Basics">Catur Dasar</h3>
-        <p data-id="Mengenal papan, buah catur, dan aturan permainan."
-           data-en="Learn the board, chess pieces, and game rules.">
-          Mengenal papan, buah catur, dan aturan permainan.
+        <h3 data-id="Catur Dasar untuk Pemula"
+            data-en="Chess Basics for Beginners">Catur Dasar untuk Pemula</h3>
+        <p data-id="Mengenal papan catur, nama dan gerakan buah catur, aturan permainan, serta cara melakukan skak dan skakmat."
+           data-en="Learn the chessboard, piece names and movements, game rules, check, and checkmate.">
+          Mengenal papan catur, nama dan gerakan buah catur, aturan permainan,
+          serta cara melakukan skak dan skakmat.
         </p>
+        <a class="text-link" href="#register"
+           data-id="Daftar kelas →" data-en="Join course →">Daftar kelas →</a>
       </article>
 
       <article class="card">
         <div class="card-icon">♜</div>
         <h3 data-id="Strategi dan Taktik"
             data-en="Strategy and Tactics">Strategi dan Taktik</h3>
-        <p data-id="Melatih kemampuan berpikir dan menemukan langkah terbaik."
-           data-en="Develop thinking skills and find the best moves.">
-          Melatih kemampuan berpikir dan menemukan langkah terbaik.
+        <p data-id="Mempelajari strategi pembukaan, kombinasi taktik, pengembangan buah, dan cara menemukan langkah terbaik."
+           data-en="Study opening strategies, tactical combinations, piece development, and how to find the best moves.">
+          Mempelajari strategi pembukaan, kombinasi taktik, pengembangan buah,
+          dan cara menemukan langkah terbaik.
         </p>
+        <a class="text-link" href="#register"
+           data-id="Daftar kelas →" data-en="Join course →">Daftar kelas →</a>
       </article>
 
       <article class="card">
         <div class="card-icon">♛</div>
         <h3 data-id="Analisis Permainan"
             data-en="Game Analysis">Analisis Permainan</h3>
-        <p data-id="Belajar memahami posisi dan mengevaluasi permainan."
-           data-en="Understand positions and evaluate chess games.">
-          Belajar memahami posisi dan mengevaluasi permainan.
+        <p data-id="Belajar memahami posisi, mengevaluasi langkah, mengenali kesalahan, dan meningkatkan kualitas permainan."
+           data-en="Understand positions, evaluate moves, recognize mistakes, and improve your game.">
+          Belajar memahami posisi, mengevaluasi langkah, mengenali kesalahan,
+          dan meningkatkan kualitas permainan.
         </p>
+        <a class="text-link" href="#register"
+           data-id="Daftar kelas →" data-en="Join course →">Daftar kelas →</a>
       </article>
     </div>
   </section>
 
-  <section class="section about-preview">
-    <p class="eyebrow">ABOUT THE FOUNDER</p>
-    <h2 data-id="Belajar dan Bertumbuh Bersama Matias"
-        data-en="Learn and Grow with Matias">
-      Belajar dan Bertumbuh Bersama Matias
-    </h2>
-    <p data-id="Chess With Matias hadir untuk membantu anak-anak dan pemula belajar catur dengan cara yang menyenangkan dan mudah dipahami."
-       data-en="Chess With Matias helps children and beginners learn chess in a fun and easy-to-understand way.">
-      Chess With Matias hadir untuk membantu anak-anak dan pemula
-      belajar catur dengan cara yang menyenangkan dan mudah dipahami.
-    </p>
-    <a href="about.html" class="text-link"
-       data-id="Kenali Matias →"
-       data-en="Meet Matias →">Kenali Matias →</a>
+  <!-- ACADEMY -->
+  <section class="section dark-section" id="academy">
+    <div class="section-heading">
+      <p class="eyebrow">CHESS WITH MATIAS ACADEMY</p>
+      <h2 data-id="Belajar, Berlatih, dan Berkembang"
+          data-en="Learn, Practice, and Grow">Belajar, Berlatih, dan Berkembang</h2>
+      <p data-id="Kami ingin menghadirkan pengalaman belajar catur yang mudah dipahami dan menyenangkan."
+         data-en="We aim to make chess learning accessible, easy to understand, and enjoyable.">
+        Kami ingin menghadirkan pengalaman belajar catur yang mudah dipahami
+        dan menyenangkan.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-icon">▣</div>
+        <h3 data-id="Materi Belajar" data-en="Learning Materials">Materi Belajar</h3>
+        <p data-id="Materi catur dari tingkat dasar."
+           data-en="Chess materials from beginner level.">Materi catur dari tingkat dasar.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♞</div>
+        <h3 data-id="Latihan Taktik" data-en="Tactics Training">Latihan Taktik</h3>
+        <p data-id="Melatih pola pikir dan kemampuan."
+           data-en="Develop thinking and chess skills.">Melatih pola pikir dan kemampuan.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♟</div>
+        <h3 data-id="Latihan Puzzle" data-en="Chess Puzzles">Latihan Puzzle</h3>
+        <p data-id="Mencari solusi dari posisi catur."
+           data-en="Find solutions to chess positions.">Mencari solusi dari posisi catur.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♔</div>
+        <h3 data-id="Komunitas" data-en="Community">Komunitas</h3>
+        <p data-id="Bertumbuh bersama pecinta catur."
+           data-en="Grow together with chess enthusiasts.">Bertumbuh bersama pecinta catur.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="section registration" id="register">
-    <p class="eyebrow">JOIN OUR ACADEMY</p>
-    <h2 data-id="Formulir Pendaftaran"
-        data-en="Registration Form">Formulir Pendaftaran</h2>
+  <!-- PRACTICE -->
+  <section class="section dark-section" id="practice">
+    <div class="section-heading">
+      <p class="eyebrow">CHESS PRACTICE</p>
+      <h2 data-id="Asah Kemampuan Caturmu"
+          data-en="Improve Your Chess Skills">Asah Kemampuan Caturmu</h2>
+      <p data-id="Latihan sederhana untuk membiasakan diri berpikir sebelum melangkah."
+         data-en="Simple exercises to help you think before making a move.">
+        Latihan sederhana untuk membiasakan diri berpikir sebelum melangkah.
+      </p>
+    </div>
 
-    <p data-id="Isi formulir berikut untuk mendaftar kelas catur."
-       data-en="Complete the form below to register for chess lessons.">
-      Isi formulir berikut untuk mendaftar kelas catur.
+    <div class="practice-box">
+      <div>
+        <h3 data-id="Tantangan Catur"
+            data-en="Chess Challenge">Tantangan Catur</h3>
+
+        <p data-id="Dalam permainan catur, apa tujuan utama ketika raja lawan berada dalam posisi skakmat?"
+           data-en="In chess, what is the main objective when the opponent's king is checkmated?">
+          Dalam permainan catur, apa tujuan utama ketika raja lawan
+          berada dalam posisi skakmat?
+        </p>
+
+        <button class="button-gold" type="button"
+          onclick="showAnswer()"
+          data-id="LIHAT JAWABAN"
+          data-en="SHOW ANSWER">LIHAT JAWABAN</button>
+
+        <div class="answer" id="puzzleAnswer"
+          data-id="Skakmat berarti raja sedang diserang dan tidak memiliki langkah legal untuk menghindari ancaman. Permainan berakhir."
+          data-en="Checkmate means the king is under attack and has no legal move to escape. The game ends.">
+          Skakmat berarti raja sedang diserang dan tidak memiliki
+          langkah legal untuk menghindari ancaman. Permainan berakhir.
+        </div>
+      </div>
+
+      <div class="puzzle-board" aria-label="Ilustrasi papan catur">
+        <div class="puzzle-square">♜</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♚</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♕</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♔</div>
+        <div class="puzzle-square">♙</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♙</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♙</div>
+        <div class="puzzle-square"></div>
+        <div class="puzzle-square">♙</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORE -->
+  <section class="section" id="store">
+    <div class="section-heading">
+      <p class="eyebrow">CHESS STORE</p>
+      <h2 data-id="Toko Catur"
+          data-en="Chess Store">Toko Catur</h2>
+      <p data-id="Temukan materi belajar dan produk digital untuk mendukung perjalanan caturmu."
+         data-en="Discover learning materials and digital products to support your chess journey.">
+        Temukan materi belajar dan produk digital untuk mendukung perjalanan caturmu.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card store-card">
+        <div class="book-cover">CHESS<br>WORKBOOK<br>FOR BEGINNERS</div>
+        <h3 data-id="E-Book Catur Pemula"
+            data-en="Chess Beginner E-Book">E-Book Catur Pemula</h3>
+        <p data-id="Materi belajar catur untuk membantu pemula memahami dasar permainan."
+           data-en="Chess learning material to help beginners understand the basics.">
+          Materi belajar catur untuk membantu pemula memahami dasar permainan.
+        </p>
+        <span class="coming-soon"
+          data-id="Segera Hadir" data-en="Coming Soon">Segera Hadir</span>
+      </article>
+
+      <article class="card store-card">
+        <div class="card-icon">♟</div>
+        <h3 data-id="Lembar Latihan"
+            data-en="Practice Worksheets">Lembar Latihan</h3>
+        <p data-id="Lembar latihan untuk mengasah kemampuan mengenali langkah dan taktik."
+           data-en="Worksheets to improve move recognition and tactical skills.">
+          Lembar latihan untuk mengasah kemampuan mengenali langkah dan taktik.
+        </p>
+        <span class="coming-soon"
+          data-id="Segera Hadir" data-en="Coming Soon">Segera Hadir</span>
+      </article>
+
+      <article class="card store-card">
+        <div class="card-icon">♞</div>
+        <h3 data-id="Panduan Strategi"
+            data-en="Strategy Guide">Panduan Strategi</h3>
+        <p data-id="Panduan untuk mempelajari strategi dan taktik dalam permainan catur."
+           data-en="A guide to learning chess strategies and tactics.">
+          Panduan untuk mempelajari strategi dan taktik dalam permainan catur.
+        </p>
+        <span class="coming-soon"
+          data-id="Segera Hadir" data-en="Coming Soon">Segera Hadir</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section" id="blog">
+    <div class="section-heading">
+      <p class="eyebrow">CHESS BLOG</p>
+      <h2 data-id="Artikel dan Tips Catur"
+          data-en="Chess Articles and Tips">Artikel dan Tips Catur</h2>
+      <p data-id="Baca informasi sederhana untuk menambah wawasan tentang permainan catur."
+         data-en="Read simple articles to expand your knowledge of chess.">
+        Baca informasi sederhana untuk menambah wawasan tentang permainan catur.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card blog-card">
+        <div class="blog-visual">♟</div>
+        <h3 data-id="Mengenal Buah Catur"
+            data-en="Getting to Know Chess Pieces">Mengenal Buah Catur</h3>
+        <p data-id="Kenali enam jenis buah catur dan cara setiap buah bergerak di papan."
+           data-en="Learn the six types of chess pieces and how each one moves.">
+          Kenali enam jenis buah catur dan cara setiap buah bergerak di papan.
+        </p>
+        <span class="coming-soon"
+          data-id="Artikel Segera Hadir" data-en="Article Coming Soon">Artikel Segera Hadir</span>
+      </article>
+
+      <article class="card blog-card">
+        <div class="blog-visual">♜</div>
+        <h3 data-id="Pentingnya Strategi"
+            data-en="Why Strategy Matters">Pentingnya Strategi</h3>
+        <p data-id="Mengapa pemain catur perlu membuat rencana sebelum melangkah?"
+           data-en="Why should chess players make a plan before moving?">
+          Mengapa pemain catur perlu membuat rencana sebelum melangkah?
+        </p>
+        <span class="coming-soon"
+          data-id="Artikel Segera Hadir" data-en="Article Coming Soon">Artikel Segera Hadir</span>
+      </article>
+
+      <article class="card blog-card">
+        <div class="blog-visual">♛</div>
+        <h3 data-id="Belajar dari Kesalahan"
+            data-en="Learning from Mistakes">Belajar dari Kesalahan</h3>
+        <p data-id="Kesalahan dalam permainan dapat menjadi kesempatan untuk berkembang."
+           data-en="Mistakes in a game can become opportunities to improve.">
+          Kesalahan dalam permainan dapat menjadi kesempatan untuk berkembang.
+        </p>
+        <span class="coming-soon"
+          data-id="Artikel Segera Hadir" data-en="Article Coming Soon">Artikel Segera Hadir</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <p class="eyebrow">LET'S CONNECT</p>
+    <h2 data-id="Mari Terhubung dengan Chess With Matias"
+        data-en="Let's Connect with Chess With Matias">
+      Mari Terhubung dengan Chess With Matias
+    </h2>
+
+    <p data-id="Tertarik belajar catur atau ingin mengetahui informasi kelas? Silakan gunakan formulir pendaftaran di bawah ini untuk menghubungi kami."
+       data-en="Interested in learning chess or want to know more about our courses? Please use the registration form below to get in touch.">
+      Tertarik belajar catur atau ingin mengetahui informasi kelas?
+      Silakan gunakan formulir pendaftaran di bawah ini untuk menghubungi kami.
     </p>
 
+    <div class="contact-links">
+      <a href="#register"
+         data-id="Tanya Kelas" data-en="Ask About Courses">Tanya Kelas</a>
+      <a href="#register"
+         data-id="Daftar Sekarang" data-en="Register Now">Daftar Sekarang</a>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section class="section registration" id="register">
+    <div class="section-heading">
+      <p class="eyebrow">JOIN OUR ACADEMY</p>
+      <h2 data-id="Formulir Pendaftaran"
+          data-en="Registration Form">Formulir Pendaftaran</h2>
+      <p data-id="Isi formulir berikut untuk mendaftar kelas catur."
+         data-en="Complete the form below to register for chess lessons.">
+        Isi formulir berikut untuk mendaftar kelas catur.
+      </p>
+    </div>
+
     <form id="registrationForm"
+      class="registration-form"
       action="https://script.google.com/macros/s/AKfycbw84Sl3ziOq90iid1Vkrd--vYbrsa5BzJQErR6p7P9axhhb09Zc3IqEckjQLqSGWyBH/exec"
       method="POST"
       target="_blank">
@@ -178,48 +1173,116 @@
 
       <input type="hidden" name="language" id="formLanguage" value="id">
 
-      <!-- Honeypot anti-spam -->
+      <!-- Honeypot anti-spam: jangan dihapus -->
       <div class="hidden-field" aria-hidden="true">
         <label>Website
           <input name="website" tabindex="-1" autocomplete="off">
         </label>
       </div>
 
-<label class="consent">
-  <input
-    type="checkbox"
-    id="consent"
-    name="consent"
-    value="yes"
-    required
-  >
+      <!-- Consent: harus memiliki name="consent" -->
+      <label class="consent">
+        <input
+          type="checkbox"
+          id="consent"
+          name="consent"
+          value="yes"
+          required
+        >
 
-  <span
-    data-id="Saya menyatakan data yang diberikan benar dan menyetujui penggunaannya untuk keperluan pendaftaran."
-    data-en="I confirm the information is accurate and consent to its use for registration."
-  >
-    Saya menyatakan data yang diberikan benar dan menyetujui
-    penggunaannya untuk keperluan pendaftaran.
-  </span>
-</label>
-
-
+        <span
+          data-id="Saya menyatakan data yang diberikan benar dan menyetujui penggunaannya untuk keperluan pendaftaran."
+          data-en="I confirm the information is accurate and consent to its use for registration.">
+          Saya menyatakan data yang diberikan benar dan menyetujui
+          penggunaannya untuk keperluan pendaftaran.
+        </span>
+      </label>
 
       <button type="submit" class="button-gold"
-              data-id="KIRIM PENDAFTARAN"
-              data-en="SUBMIT REGISTRATION">
+        data-id="KIRIM PENDAFTARAN"
+        data-en="SUBMIT REGISTRATION">
         KIRIM PENDAFTARAN
       </button>
+
+      <p class="registration-note"
+        data-id="Untuk peserta anak-anak, pendaftaran harus menggunakan kontak orang tua/wali."
+        data-en="For child participants, registration must use a parent/guardian's contact details.">
+        Untuk peserta anak-anak, pendaftaran harus menggunakan kontak orang tua/wali.
+      </p>
     </form>
   </section>
+
 </main>
 
 <footer>
   <h3>CHESS WITH MATIAS</h3>
   <p>Learn Chess. Think Better. Grow Together.</p>
-  <p>© 2026 Chess With Matias</p>
+
+  <nav class="footer-nav">
+    <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
+    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#courses" data-id="Kelas" data-en="Courses">Kelas</a>
+    <a href="#practice" data-id="Latihan" data-en="Practice">Latihan</a>
+    <a href="#store" data-id="Toko" data-en="Store">Toko</a>
+    <a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a>
+  </nav>
+
+  <p>© 2026 Chess With Matias. All rights reserved.</p>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script>
+  // LANGUAGE SWITCH
+  let currentLanguage = "id";
+
+  function toggleLanguage() {
+    currentLanguage = currentLanguage === "id" ? "en" : "id";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-id][data-en]").forEach(element => {
+      element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("formLanguage").value = currentLanguage;
+
+    document.getElementById("languageButton").textContent =
+      currentLanguage === "id" ? "ID | EN" : "EN | ID";
+  }
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+  }
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("navLinks").classList.remove("open");
+    });
+  });
+
+  // GUARDIAN FIELDS
+  const participantType = document.getElementById("participantType");
+  const guardianFields = document.getElementById("guardianFields");
+  const guardianName = document.querySelector('[name="guardianName"]');
+  const guardianPhone = document.querySelector('[name="guardianPhone"]');
+
+  function updateGuardianFields() {
+    const isChild = participantType.value === "child";
+
+    guardianFields.hidden = !isChild;
+    guardianName.required = isChild;
+    guardianPhone.required = isChild;
+  }
+
+  participantType.addEventListener("change", updateGuardianFields);
+  updateGuardianFields();
+
+  // SIMPLE CHESS KNOWLEDGE ANSWER
+  function showAnswer() {
+    const answer = document.getElementById("puzzleAnswer");
+    answer.style.display = answer.style.display === "block" ? "none" : "block";
+  }
+</script>
+
 </body>
 </html>
