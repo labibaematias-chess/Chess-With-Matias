@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chess With Matias - Belajar catur untuk anak-anak dan pemula.">
+  <title>Chess With Matias | Chess Academy</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html">CHESS <span>WITH MATIAS</span></a>
+
+  <nav>
+    <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
+    <a href="about.html" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="courses.html" data-id="Kelas" data-en="Courses">Kelas</a>
+    <a href="#register" data-id="Daftar" data-en="Register">Daftar</a>
+  </nav>
+
+  <button class="language" onclick="toggleLanguage()">ID | EN</button>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="eyebrow">CHESS ACADEMY</p>
+
+      <h1 data-id="Belajar Catur. Berpikir Lebih Baik."
+          data-en="Learn Chess. Think Better.">
+        Belajar Catur. Berpikir Lebih Baik.
+      </h1>
+
+      <p data-id="Temukan keseruan belajar catur dari dasar, tingkatkan strategi, dan bangun kepercayaan diri."
+         data-en="Discover the joy of learning chess, improving your strategy, and building confidence.">
+        Temukan keseruan belajar catur dari dasar, tingkatkan strategi,
+        dan bangun kepercayaan diri.
+      </p>
+
+      <a href="#register" class="button-gold"
+         data-id="MULAI BELAJAR"
+         data-en="START LEARNING">MULAI BELAJAR</a>
+    </div>
+
+    <div class="chess-symbol">♞</div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">OUR PROGRAMS</p>
+    <h2 data-id="Program Belajar Catur"
+        data-en="Chess Learning Programs">Program Belajar Catur</h2>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">♟</div>
+        <h3 data-id="Catur Dasar" data-en="Chess Basics">Catur Dasar</h3>
+        <p data-id="Mengenal papan, buah catur, dan aturan permainan."
+           data-en="Learn the board, chess pieces, and game rules.">
+          Mengenal papan, buah catur, dan aturan permainan.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">♜</div>
+        <h3 data-id="Strategi dan Taktik"
+            data-en="Strategy and Tactics">Strategi dan Taktik</h3>
+        <p data-id="Melatih kemampuan berpikir dan menemukan langkah terbaik."
+           data-en="Develop thinking skills and find the best moves.">
+          Melatih kemampuan berpikir dan menemukan langkah terbaik.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">♛</div>
+        <h3 data-id="Analisis Permainan"
+            data-en="Game Analysis">Analisis Permainan</h3>
+        <p data-id="Belajar memahami posisi dan mengevaluasi permainan."
+           data-en="Understand positions and evaluate chess games.">
+          Belajar memahami posisi dan mengevaluasi permainan.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section about-preview">
+    <p class="eyebrow">ABOUT THE FOUNDER</p>
+    <h2 data-id="Belajar dan Bertumbuh Bersama Matias"
+        data-en="Learn and Grow with Matias">
+      Belajar dan Bertumbuh Bersama Matias
+    </h2>
+    <p data-id="Chess With Matias hadir untuk membantu anak-anak dan pemula belajar catur dengan cara yang menyenangkan dan mudah dipahami."
+       data-en="Chess With Matias helps children and beginners learn chess in a fun and easy-to-understand way.">
+      Chess With Matias hadir untuk membantu anak-anak dan pemula
+      belajar catur dengan cara yang menyenangkan dan mudah dipahami.
+    </p>
+    <a href="about.html" class="text-link"
+       data-id="Kenali Matias →"
+       data-en="Meet Matias →">Kenali Matias →</a>
+  </section>
+
+  <section class="section registration" id="register">
+    <p class="eyebrow">JOIN OUR ACADEMY</p>
+    <h2 data-id="Formulir Pendaftaran"
+        data-en="Registration Form">Formulir Pendaftaran</h2>
+
+    <p data-id="Isi formulir berikut untuk mendaftar kelas catur."
+       data-en="Complete the form below to register for chess lessons.">
+      Isi formulir berikut untuk mendaftar kelas catur.
+    </p>
+
+    <form action="https://script.google.com/macros/s/AKfycbw84Sl3ziOq90iid1Vkrd--vYbrsa5BzJQErR6p7P9axhhb09Zc3IqEckjQLqSGWyBH/exec"
+          method="POST"
+          target="_blank">
+
+      <div class="form-grid">
+        <label>
+          <span data-id="Nama lengkap" data-en="Full name">Nama lengkap</span>
+          <input name="fullName" required maxlength="100">
+        </label>
+
+        <label>
+          <span data-id="Usia" data-en="Age">Usia</span>
+          <input name="age" type="number" min="5" max="100" required>
+        </label>
+
+        <label>
+          <span data-id="Email (opsional)" data-en="Email (optional)">Email (opsional)</span>
+          <input name="email" type="email" maxlength="150">
+        </label>
+
+        <label>
+          <span data-id="Nomor HP/WhatsApp" data-en="Phone/WhatsApp number">Nomor HP/WhatsApp</span>
+          <input name="phone" type="tel" required maxlength="25">
+        </label>
+
+        <label>
+          <span data-id="Jenis peserta" data-en="Participant type">Jenis peserta</span>
+          <select name="participantType" id="participantType" required>
+            <option value="adult" data-id="Peserta dewasa" data-en="Adult participant">Peserta dewasa</option>
+            <option value="child" data-id="Peserta anak-anak" data-en="Child participant">Peserta anak-anak</option>
+          </select>
+        </label>
+
+        <label>
+          <span data-id="Program kelas" data-en="Course">Program kelas</span>
+          <select name="course" required>
+            <option value="CRS001" data-id="Catur Dasar untuk Pemula" data-en="Chess Basics for Beginners">Catur Dasar untuk Pemula</option>
+            <option value="CRS002" data-id="Strategi dan Taktik" data-en="Chess Strategy and Tactics">Strategi dan Taktik</option>
+            <option value="CRS003" data-id="Analisis Permainan" data-en="Game Analysis">Analisis Permainan</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="guardianFields" class="guardian-fields" hidden>
+        <h3 data-id="Informasi Orang Tua/Wali"
+            data-en="Parent/Guardian Information">
+          Informasi Orang Tua/Wali
+        </h3>
+
+        <label>
+          <span data-id="Nama orang tua/wali" data-en="Parent/guardian name">Nama orang tua/wali</span>
+          <input name="guardianName" maxlength="100">
+        </label>
+
+        <label>
+          <span data-id="Nomor HP orang tua/wali" data-en="Parent/guardian phone">Nomor HP orang tua/wali</span>
+          <input name="guardianPhone" maxlength="25">
+        </label>
+      </div>
+
+      <label>
+        <span data-id="Catatan (opsional)" data-en="Notes (optional)">Catatan (opsional)</span>
+        <textarea name="notes" maxlength="500"></textarea>
+      </label>
+
+      <input type="hidden" name="language" id="formLanguage" value="id">
+
+      <!-- Honeypot anti-spam -->
+      <div class="hidden-field" aria-hidden="true">
+        <label>Website
+          <input name="website" tabindex="-1" autocomplete="off">
+        </label>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" required>
+        <span data-id="Saya menyatakan data yang diberikan benar dan menyetujui penggunaannya untuk keperluan pendaftaran."
+              data-en="I confirm the information is accurate and consent to its use for registration.">
+          Saya menyatakan data yang diberikan benar dan menyetujui
+          penggunaannya untuk keperluan pendaftaran.
+        </span>
+      </label>
+
+      <button type="submit" class="button-gold"
+              data-id="KIRIM PENDAFTARAN"
+              data-en="SUBMIT REGISTRATION">
+        KIRIM PENDAFTARAN
+      </button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <h3>CHESS WITH MATIAS</h3>
+  <p>Learn Chess. Think Better. Grow Together.</p>
+  <p>© 2026 Chess With Matias</p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
